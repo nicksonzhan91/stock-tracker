@@ -56,11 +56,11 @@
       "options_sign": "negative"
     }
   },
-  "institutional_updated": "2026-11-27 19:23:03",
+  "institutional_updated": "2026-11-28 18:00:13",
   "taiex": {
     "close": 39308.08,
     "volume_yi": 6947,
-    "txf_vol_wan": 2.89,
+    "txf_vol_wan": 4.77,
     "ema11": 39573,
     "ema24": 41385,
     "sma60": 45126
@@ -192,7 +192,7 @@
       }
     ]
   },
-  "indicators_updated": "2026-11-27 19:23:10",
+  "indicators_updated": "2026-11-28 18:00:17",
   "options_strikes": {
     "resistance": 50000,
     "support": 30000,

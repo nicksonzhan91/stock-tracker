@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-04",
+  "date": "2026-12-05",
   "total": 45,
   "stocks": [
     {
@@ -109,6 +109,24 @@
       "value": 646.13,
       "ratio": 72.07,
       "avg_roe": 23.68
+    },
+    {
+      "stock_id": "2707",
+      "name": "晶華",
+      "price": 166.5,
+      "buy_target": 236.34,
+      "value": 283.61,
+      "ratio": 70.34,
+      "avg_roe": 32.38
+    },
+    {
+      "stock_id": "2458",
+      "name": "義隆",
+      "price": 107.0,
+      "buy_target": 151.83,
+      "value": 182.2,
+      "ratio": 70.28,
+      "avg_roe": 28.0
     },
     {
       "stock_id": "6146",

@@ -30,18 +30,18 @@
   "asia_indices": {
     "^N225": {
       "name": "日經 225",
-      "close": 59944.73,
-      "change": -1665.17,
-      "change_pct": -2.7
+      "close": 59623.36,
+      "change": -321.37,
+      "change_pct": -0.54
     },
     "^KS11": {
       "name": "韓國綜合",
-      "close": 5241.55,
-      "change": -276.72,
-      "change_pct": -5.01
+      "close": 5223.94,
+      "change": -17.61,
+      "change_pct": -0.34
     }
   },
-  "asia_updated": "2026-12-08 00:10:39",
+  "asia_updated": "2026-12-09 00:10:39",
   "institutional": {
     "foreign": {
       "stock_net_yi": -249.5,

@@ -1,4 +1,4 @@
-name: 08:00 亞股資料 + Telegram 推送
+name: 08:10 美股＋亞股資料 + Telegram 推送
 
 on:
   workflow_dispatch:    # 由 cron-job.org 在台灣時間 08:10 精確觸發（UTC 00:10，週一至週五）
@@ -11,6 +11,7 @@ jobs:
       contents: write
     env:
       PYTHONUTF8: "1"
+      TZ: "Asia/Taipei"           # datetime.now() 一律台灣時間（GitHub 機器預設 UTC）
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
     steps:
@@ -25,13 +26,19 @@ jobs:
       - name: Install dependencies
         run: pip install requests yfinance beautifulsoup4 urllib3
 
+      # 美股也在這裡抓：run_06 走 GitHub 原生 schedule，實測常延遲 8~19 小時，
+      # 08:10 推送時美股還沒更新 → 推的是前天收盤。這裡先抓一次確保推送用最新收盤。
+      - name: 執行 fetch_us.py
+        continue-on-error: true    # 美股失敗不擋亞股與推送
+        run: python scripts/fetch_us.py
+
       - name: 執行 fetch_asia.py
         run: python scripts/fetch_asia.py
 
       - name: 寫回 latest.json
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "data: 更新亞股資料 [skip ci]"
+          commit_message: "data: 更新美股＋亞股資料 [skip ci]"
           file_pattern: data/latest.json
 
       - name: 等待 GitHub Pages 部署完成

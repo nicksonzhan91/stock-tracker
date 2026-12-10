@@ -8,6 +8,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       PYTHONUTF8: "1"
+      TZ: "Asia/Taipei"           # datetime.now() 一律台灣時間（GitHub 機器預設 UTC）
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: "true"
 
     steps:

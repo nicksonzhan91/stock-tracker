@@ -5,11 +5,9 @@ fetch_asia.py — 抓取日韓即時指數（08:00 執行）
 """
 
 import json
-import math
 import os
 import sys
-from datetime import datetime
-import yfinance as yf
+from index_quote import fetch_many, now_taipei_str
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -22,34 +20,7 @@ TICKERS = {
 
 
 def fetch_asia_indices():
-    result = {}
-    for symbol, name in TICKERS.items():
-        try:
-            ticker = yf.Ticker(symbol)
-            hist = ticker.history(period="5d")
-            if len(hist) < 2:
-                print(f"[警告] {symbol} 資料不足")
-                continue
-
-            close = float(hist["Close"].iloc[-1])
-            prev_close = float(hist["Close"].iloc[-2])
-            if math.isnan(close) or math.isnan(prev_close):
-                print(f"[警告] {symbol} 收到 NaN，略過")
-                continue
-            change = close - prev_close
-            change_pct = change / prev_close * 100
-
-            result[symbol] = {
-                "name":       name,
-                "close":      round(close, 2),
-                "change":     round(change, 2),
-                "change_pct": round(change_pct, 2),
-            }
-            print(f"{name}({symbol}): {close:.2f}  {change:+.2f}  {change_pct:+.2f}%")
-        except Exception as e:
-            print(f"[錯誤] {symbol}: {e}")
-
-    return result
+    return fetch_many(TICKERS)
 
 
 def main():
@@ -60,8 +31,11 @@ def main():
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
 
+    if not asia_data:
+        print("[錯誤] 全部抓取失敗，保留舊資料不覆寫")
+        sys.exit(1)
     data["asia_indices"] = asia_data
-    data["asia_updated"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    data["asia_updated"] = now_taipei_str()
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

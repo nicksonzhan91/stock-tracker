@@ -1,47 +1,53 @@
 {
-  "date": "2026-12-09",
+  "date": "2026-12-10",
   "us_indices": {
     "^DJI": {
       "name": "道瓊工業",
-      "close": 50738.8,
-      "change": 318.19,
-      "change_pct": 0.63
+      "close": 50735.17,
+      "change": -3.63,
+      "change_pct": -0.01,
+      "as_of": "2026-12-09"
     },
     "^GSPC": {
       "name": "S&P 500",
-      "close": 7257.08,
-      "change": 34.54,
-      "change_pct": 0.48
+      "close": 7258.07,
+      "change": 0.99,
+      "change_pct": 0.01,
+      "as_of": "2026-12-09"
     },
     "^IXIC": {
       "name": "那斯達克",
-      "close": 24026.11,
-      "change": 200.07,
-      "change_pct": 0.84
+      "close": 24063.38,
+      "change": 37.27,
+      "change_pct": 0.16,
+      "as_of": "2026-12-09"
     },
     "^SOX": {
       "name": "費城半導體",
-      "close": 8933.82,
-      "change": -58.03,
-      "change_pct": -0.65
+      "close": 9228.14,
+      "change": 294.32,
+      "change_pct": 3.29,
+      "as_of": "2026-12-09"
     }
   },
-  "us_updated": "2026-12-09 06:27:45",
+  "us_updated": "2026-12-10 14:32:17",
   "asia_indices": {
     "^N225": {
       "name": "日經 225",
-      "close": 60012.33,
-      "change": 388.97,
-      "change_pct": 0.65
+      "close": 59354.99,
+      "change": -657.34,
+      "change_pct": -1.1,
+      "as_of": "2026-12-09"
     },
     "^KS11": {
       "name": "韓國綜合",
-      "close": 5328.41,
-      "change": 104.47,
-      "change_pct": 2.0
+      "close": 5260.88,
+      "change": -67.53,
+      "change_pct": -1.27,
+      "as_of": "2026-12-09"
     }
   },
-  "asia_updated": "2026-12-10 00:10:42",
+  "asia_updated": "2026-12-10 14:32:19",
   "institutional": {
     "foreign": {
       "stock_net_yi": -357.3,
@@ -60,10 +66,10 @@
   "taiex": {
     "close": 38633.29,
     "volume_yi": 5667,
-    "txf_vol_wan": 5.27,
-    "ema11": 39786,
-    "ema24": 40810,
-    "sma60": 44402
+    "txf_vol_wan": 6.5,
+    "ema11": 39881,
+    "ema24": 40815,
+    "sma60": 44305
   },
   "pc_ratio": {
     "current": 52.61,
@@ -192,12 +198,13 @@
       }
     ]
   },
-  "indicators_updated": "2026-12-10 00:40:03",
+  "indicators_updated": "2026-12-10 14:35:14",
   "options_strikes": {
-    "resistance": 50000,
+    "resistance": 40000,
     "support": 30000,
     "month": "2026-11",
-    "updated": "2026-11-19 19:47:11",
-    "note": "以近月合約成交量最大履約價代替 OI"
+    "data_date": "2026-11-19",
+    "updated": "2026-12-10 14:35:36",
+    "note": "近月月選擇權（一般＋盤後）成交量最大履約價"
   }
 }

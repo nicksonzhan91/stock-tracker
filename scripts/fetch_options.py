@@ -2,7 +2,7 @@
 fetch_options.py — 抓取台指選擇權壓力/支撐履約價（每月第三週四 20:00 執行）
 來源：TAIFEX optDailyMarketReport
 方法：各近月合約（非週選擇權）的成交量，取 Call 最大履約價 → 壓力，Put 最大 → 支撐
-注意：TAIFEX 每日行情表不提供各履約價 OI，改以成交量作為市場關注度指標
+以成交量作為市場關注度指標（每日行情表另有 *未沖銷契約量 欄，需要時可改用 OI）
 """
 
 import json
@@ -43,62 +43,67 @@ def _last_trading_date() -> str:
 
 def fetch_strike_volumes(session: requests.Session, query_date: str) -> tuple:
     """
-    從 TAIFEX optDailyMarketReport 取各履約價成交量
-    只取近月（非週選擇權，不含 'W'）
+    從 TAIFEX optDailyMarketReport 取各履約價成交量（一般＋盤後合計）
+    只取「近月」月選擇權：到期月份為 6 碼 YYYYMM（排除週選 W/F）、且到期日晚於查詢日的最近一個
     回傳 (resistance: int, support: int)
+
+    2026-12-10 修正：
+      - 舊版送 queryStartDate/commodityId，期交所不認 → 忽略日期、回預設頁（盤後時段）
+      - 舊版沒有篩近月，把 202612~202706 所有月份加總 → 壓力/支撐跑到 ±30% 的遠價外
     """
     resistance = None
     support    = None
 
     try:
         resp = session.post(TAIFEX_OPT_MKT, data={
-            "queryStartDate": query_date,
-            "queryEndDate":   query_date,
-            "commodityId":    "TXO",
+            "queryType":    "2",
+            "marketCode":   "0",
+            "commodity_id": "TXO",
+            "queryDate":    query_date,
+            "button":       "送出查詢",
         }, timeout=30)
         soup = BeautifulSoup(resp.text, "html.parser")
 
         call_vol = {}
         put_vol  = {}
+        qd = query_date.replace("/", "")
 
         for tbl in soup.find_all("table"):
-            rows = tbl.find_all("tr")
-            if len(rows) < 10:
+            rows = [[td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
+                    for tr in tbl.find_all("tr")]
+            if len(rows) < 10 or "履約價" not in rows[0]:
                 continue
 
-            header = [td.get_text(strip=True) for td in rows[0].find_all(["td", "th"])]
-            if "履約價" not in header:
-                continue
+            header = rows[0]
+            try:
+                i_vol = header.index("*合計成交量")
+            except ValueError:
+                print(f"[錯誤] 找不到合計成交量欄位，表頭: {header}")
+                break
 
-            for tr in rows[1:]:
-                cells = [td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
-                if len(cells) < 13:
+            # 近月 = 到期日 > 查詢日 的最近月選擇權
+            monthly = sorted({(r[2], r[1]) for r in rows[1:]
+                              if len(r) > i_vol and r[1].isdigit() and len(r[1]) == 6
+                              and r[2].isdigit() and r[2] > qd})
+            if not monthly:
+                print("[錯誤] 找不到近月合約")
+                break
+            near_expiry, near = monthly[0]
+            print(f"近月合約: {near}（到期 {near_expiry}）")
+
+            for cells in rows[1:]:
+                if len(cells) <= i_vol or cells[1] != near:
                     continue
-
-                expiry = cells[1]
-                if "W" in expiry or "F" in expiry:  # 跳過週選擇權
+                vol_str = cells[i_vol].replace(",", "")
+                if not cells[3].isdigit() or not vol_str.isdigit():
                     continue
-                if not expiry[:4].isdigit():
-                    continue
-
-                strike_str = cells[3]
-                cp         = cells[4]
-                vol_str    = cells[12].replace(",", "").replace("-", "0")
-
-                try:
-                    strike = int(strike_str)
-                    vol    = int(vol_str)
-                except ValueError:
-                    continue
-
+                strike, vol = int(cells[3]), int(vol_str)
                 if vol <= 0:
                     continue
-
-                if cp == "Call":
+                if cells[4] == "Call":
                     call_vol[strike] = call_vol.get(strike, 0) + vol
-                elif cp == "Put":
+                elif cells[4] == "Put":
                     put_vol[strike] = put_vol.get(strike, 0) + vol
-
             break  # 只處理第一個符合的表格
 
         if call_vol:
@@ -111,7 +116,6 @@ def fetch_strike_volumes(session: requests.Session, query_date: str) -> tuple:
             print(f"支撐（Put  成交量最大履約價）: {support}  "
                   f"（成交量 {put_vol[support]:,} 口）")
 
-        # 印 Top3 供參考
         if call_vol:
             top3c = sorted(call_vol.items(), key=lambda x: x[1], reverse=True)[:3]
             print(f"Call Top3: {top3c}")
@@ -133,10 +137,14 @@ def main():
     session.headers.update(HEADERS)
     session.get(TAIFEX_OPT_MKT, timeout=15)
 
-    query_date = _last_trading_date()
+    # 可指定日期重算：python scripts/fetch_options.py 2026/11/19
+    query_date = sys.argv[1] if len(sys.argv) > 1 else _last_trading_date()
     print(f"查詢日期: {query_date}")
 
     resistance, support = fetch_strike_volumes(session, query_date)
+    if resistance is None or support is None:
+        print("[錯誤] 壓力/支撐抓取失敗，保留舊資料不覆寫")
+        sys.exit(1)
 
     data = {}
     if os.path.exists(DATA_FILE) and os.path.getsize(DATA_FILE) > 2:
@@ -146,9 +154,10 @@ def main():
     data["options_strikes"] = {
         "resistance": resistance,
         "support":    support,
-        "month":      datetime.now().strftime("%Y-%m"),
+        "month":      query_date[:7].replace("/", "-"),
+        "data_date":  query_date.replace("/", "-"),
         "updated":    datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
-        "note":       "以近月合約成交量最大履約價代替 OI",
+        "note":       "近月月選擇權（一般＋盤後）成交量最大履約價",
     }
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:

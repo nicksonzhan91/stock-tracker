@@ -97,6 +97,42 @@ def fetch_taiex_from_twse() -> tuple:
         return None, None
 
 
+# ── 歷史收盤補齊（TWSE FMTQIK 月資料） ──────────────────────
+
+def sync_taiex_history_from_twse(existing: list, months: int = 7) -> list:
+    """
+    以證交所月資料覆蓋/補齊近 N 個月的每日收盤。
+    舊版每天只 append 當天收盤，排程某天沒跑就永久缺那天（如 10/15、12/01），
+    EMA/SMA 因此偏差約 100 點。
+    """
+    import time as _time
+    merged = {r["date"]: r["close"] for r in existing}
+    today = datetime.now()
+    y, m = today.year, today.month
+    added = 0
+    for _ in range(months):
+        url = f"{TWSE_FMTQIK}&date={y}{m:02d}01"
+        try:
+            rows = requests.get(url, headers=HEADERS, timeout=15, verify=False).json().get("data", [])
+            for row in rows:
+                ry, rm, rd = row[0].split("/")
+                d = f"{int(ry) + 1911}-{rm}-{rd}"
+                c = _num(row[4])
+                if c > 0:
+                    if d not in merged:
+                        added += 1
+                    merged[d] = c
+        except Exception as e:
+            print(f"[警告] TWSE {y}{m:02d} 月資料: {e}")
+        _time.sleep(0.5)
+        m -= 1
+        if m == 0:
+            y, m = y - 1, 12
+    if added:
+        print(f"歷史收盤補入 {added} 個缺漏交易日")
+    return [{"date": d, "close": c} for d, c in sorted(merged.items())]
+
+
 # ── 歷史資料回補（yfinance ^TWII） ──────────────────────────
 
 def backfill_taiex_history(existing: list) -> list:
@@ -130,28 +166,38 @@ def backfill_taiex_history(existing: list) -> list:
 # ── 大台成交量（TAIFEX futDailyMarketReport） ────────────────
 
 def fetch_txf_volume(session: requests.Session, query_date: str) -> float | None:
-    """大台（TXF/TX）所有月份成交量合計（萬口）"""
+    """
+    大台（TX）所有月份「一般交易時段」成交量合計（萬口）
+
+    2026-12-10 修正：
+      - 舊版送 queryStartDate/commodityId，期交所不認 → 忽略日期、回預設頁（盤後時段）
+      - 舊版凡第一欄為 TX 就加總 [8] 欄，連價差表的「歷史最高價」也被加進去
+      → 改送正確參數，只讀第一張表的「小計:」列，依表頭取一般交易時段成交量
+    """
     try:
         resp = session.post(TAIFEX_VOL, data={
-            "queryStartDate": query_date,
-            "queryEndDate":   query_date,
-            "commodityId":    "TXF",
+            "queryType":    "2",
+            "marketCode":   "0",
+            "commodity_id": "TX",
+            "queryDate":    query_date,
+            "button":       "送出查詢",
         }, timeout=15)
-        soup  = BeautifulSoup(resp.text, "html.parser")
-        total = 0
-        found = False
+        soup = BeautifulSoup(resp.text, "html.parser")
         for tbl in soup.find_all("table"):
-            rows = tbl.find_all("tr")
-            if len(rows) < 3:
+            rows = [[td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
+                    for tr in tbl.find_all("tr")]
+            header = next((r for r in rows if r and r[0] == "契約"), None)
+            if not header or "*一般交易時段成交量" not in header:
                 continue
-            for tr in rows:
-                cells = [td.get_text(strip=True) for td in tr.find_all(["td", "th"])]
-                if cells and cells[0] in ("TX", "TXF"):
-                    vol = _num(cells[8]) if len(cells) > 8 else 0  # *成交量欄位
-                    total += vol
-                    found = True
-        if found:
-            return round(total / 10000, 2)  # 口 → 萬口
+            col = header.index("*一般交易時段成交量")
+            for r in rows:
+                if "小計:" in r:
+                    # 小計列前面的空白欄數與資料列不同：以「小計:」位置對齊表頭的「漲跌%」(成交量前一欄)
+                    offset = r.index("小計:") - header.index("漲跌%")
+                    vol = _num(r[col + offset])
+                    return round(vol / 10000, 2)  # 口 → 萬口
+            break
+        print("[警告] 大台成交量：找不到小計列")
     except Exception as e:
         print(f"[錯誤] 大台成交量: {e}")
     return None
@@ -235,6 +281,7 @@ def main():
     # 3. 更新加權指數歷史 & 計算均線
     taiex_hist = load_history(HISTORY_TAIEX)
     taiex_hist = backfill_taiex_history(taiex_hist)  # 不足60筆時回補
+    taiex_hist = sync_taiex_history_from_twse(taiex_hist)  # 補齊排程漏跑的交易日
 
     if taiex_close:
         # 當日資料：若已有當日則更新，否則新增

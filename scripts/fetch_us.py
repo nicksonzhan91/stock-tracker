@@ -1,15 +1,13 @@
 """
-fetch_us.py — 抓取美股前一日收盤資料（06:00 執行）
+fetch_us.py — 抓取美股前一日收盤資料（08:10 由 run_08 執行；06:00 run_06 為備援）
 來源：Yahoo Finance (yfinance)
 標的：^DJI, ^GSPC, ^IXIC, ^SOX
 """
 
 import json
-import math
 import os
 import sys
-from datetime import datetime
-import yfinance as yf
+from index_quote import fetch_many, now_taipei_str
 
 sys.stdout.reconfigure(encoding="utf-8")
 
@@ -24,34 +22,7 @@ TICKERS = {
 
 
 def fetch_us_indices():
-    result = {}
-    for symbol, name in TICKERS.items():
-        try:
-            ticker = yf.Ticker(symbol)
-            hist = ticker.history(period="5d")
-            if len(hist) < 2:
-                print(f"[警告] {symbol} 資料不足")
-                continue
-
-            close = float(hist["Close"].iloc[-1])
-            prev_close = float(hist["Close"].iloc[-2])
-            if math.isnan(close) or math.isnan(prev_close):
-                print(f"[警告] {symbol} 收到 NaN，略過")
-                continue
-            change = close - prev_close
-            change_pct = change / prev_close * 100
-
-            result[symbol] = {
-                "name":       name,
-                "close":      round(close, 2),
-                "change":     round(change, 2),
-                "change_pct": round(change_pct, 2),
-            }
-            print(f"{name}({symbol}): {close:.2f}  {change:+.2f}  {change_pct:+.2f}%")
-        except Exception as e:
-            print(f"[錯誤] {symbol}: {e}")
-
-    return result
+    return fetch_many(TICKERS)
 
 
 def main():
@@ -63,9 +34,12 @@ def main():
         with open(DATA_FILE, "r", encoding="utf-8") as f:
             data = json.load(f)
 
-    data["date"]        = datetime.now().strftime("%Y-%m-%d")
-    data["us_indices"]  = us_data
-    data["us_updated"]  = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    data["date"]        = now_taipei_str()[:10]
+    if not us_data:
+        print("[錯誤] 全部抓取失敗，保留舊資料不覆寫")
+        sys.exit(1)
+    data["us_indices"] = us_data
+    data["us_updated"]  = now_taipei_str()
 
     with open(DATA_FILE, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)

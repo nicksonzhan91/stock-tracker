@@ -42,7 +42,8 @@ def build_message(data: dict, date_str: str) -> str:
         lines.append("🇺🇸 美股")
         for sym, v in us.items():
             sign = "+" if v["change"] >= 0 else ""
-            lines.append(f"  {v['name']}: {v['close']:,.0f}  {sign}{v['change_pct']:.2f}%")
+            asof = f"（{v['as_of'][5:].replace('-', '/')}）" if v.get("as_of") else ""
+            lines.append(f"  {v['name']}: {v['close']:,.0f}  {sign}{v['change_pct']:.2f}%{asof}")
 
     # 亞股
     asia = data.get("asia_indices", {})
@@ -51,7 +52,8 @@ def build_message(data: dict, date_str: str) -> str:
         lines.append("🌏 亞股")
         for sym, v in asia.items():
             sign = "+" if v["change"] >= 0 else ""
-            lines.append(f"  {v['name']}: {v['close']:,.0f}  {sign}{v['change_pct']:.2f}%")
+            asof = f"（{v['as_of'][5:].replace('-', '/')}）" if v.get("as_of") else ""
+            lines.append(f"  {v['name']}: {v['close']:,.0f}  {sign}{v['change_pct']:.2f}%{asof}")
 
     lines.append("")
     lines.append(f"🔗 詳細資料 → {DASHBOARD_URL}")

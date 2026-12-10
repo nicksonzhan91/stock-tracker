@@ -24,6 +24,8 @@
   tr:hover { background: rgba(255,255,255,0.04); }
 
   .positive { color: #ff6b6b; font-weight: bold; }
+  .asof { color: #888; font-size: 0.75rem; margin-left: 6px; white-space: nowrap; }
+  .asof.stale { color: #ffa94d; font-weight: bold; }
   .negative { color: #51cf66; font-weight: bold; }
   .neutral  { color: #e0e0e0; }
 
@@ -385,16 +387,25 @@ async function loadData() {
   const allIndices = Object.assign({}, data.us_indices || {}, data.asia_indices || {});
   const order = ["^DJI","^GSPC","^IXIC","^SOX","^N225","^KS11"];
   const tbody = document.getElementById("global-body");
+  // 同一區（美股/亞股）內若某指數日期落後其他指數，視為過期
+  const latestOf = syms => syms.map(k => (allIndices[k] || {}).as_of).filter(Boolean).sort().pop();
+  const usLatest = latestOf(["^DJI","^GSPC","^IXIC","^SOX"]);
+  const asiaLatest = latestOf(["^N225","^KS11"]);
+  const staleIdx = (sym, d) => d < (sym === "^N225" || sym === "^KS11" ? asiaLatest : usLatest);
   tbody.innerHTML = "";
   order.forEach(sym => {
     const idx = allIndices[sym];
     if (!idx) return;
     const chgClass = idx.change_pct > 0 ? "positive" : idx.change_pct < 0 ? "negative" : "neutral";
     const sign = idx.change > 0 ? "+" : "";
+    // as_of = 交易所當地的收盤日期；與最新交易日不同時標橘色提醒過期
+    const asOf = idx.as_of
+      ? `<span class="asof${staleIdx(sym, idx.as_of) ? ' stale' : ''}">${idx.as_of.slice(5).replace('-', '/')} 收盤</span>`
+      : "";
     tbody.innerHTML += `
       <tr>
-        <td>${idx.name}（${sym}）</td>
-        <td>${fmt(idx.close, 2)}</td>
+        <td>${idx.name}（${sym}）${asOf}</td>
+        <td>${fmt(idx.close, 2)}${idx.approx ? '<span class="asof" title="Yahoo 日K 缺漏，以 5 分K 最後一筆代替">≈</span>' : ''}</td>
         <td class="${chgClass}">${sign}${fmt(idx.change, 2)}</td>
         <td class="${chgClass}">${sign}${fmt(idx.change_pct, 2)}%</td>
       </tr>`;
@@ -402,7 +413,7 @@ async function loadData() {
   const usUpdated  = data.us_updated   || "";
   const asiaUpdated = data.asia_updated || "";
   document.getElementById("global-updated").textContent =
-    [usUpdated && "美股更新：" + usUpdated, asiaUpdated && "亞股更新：" + asiaUpdated].filter(Boolean).join("　");
+    [usUpdated && "美股更新（台灣時間）：" + usUpdated, asiaUpdated && "亞股更新（台灣時間）：" + asiaUpdated].filter(Boolean).join("　");
 }
 
 loadData();

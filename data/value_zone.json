@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-12",
+  "date": "2026-12-13",
   "total": 45,
   "stocks": [
     {
@@ -10,6 +10,15 @@
       "value": 693.41,
       "ratio": 927.27,
       "avg_roe": 39.71
+    },
+    {
+      "stock_id": "6781",
+      "name": "AES-KY",
+      "price": 602.0,
+      "buy_target": 3769.73,
+      "value": 4523.68,
+      "ratio": 651.44,
+      "avg_roe": 22.92
     },
     {
       "stock_id": "8454",
@@ -55,6 +64,15 @@
       "value": 222.79,
       "ratio": 188.96,
       "avg_roe": 18.85
+    },
+    {
+      "stock_id": "6670",
+      "name": "復盛應用",
+      "price": 278.0,
+      "buy_target": 478.74,
+      "value": 574.49,
+      "ratio": 106.65,
+      "avg_roe": 29.6
     },
     {
       "stock_id": "5287",
@@ -156,6 +174,15 @@
       "avg_roe": 25.57
     },
     {
+      "stock_id": "6803",
+      "name": "崑鼎",
+      "price": 245.5,
+      "buy_target": 298.72,
+      "value": 358.46,
+      "ratio": 46.01,
+      "avg_roe": 20.06
+    },
+    {
       "stock_id": "5903",
       "name": "全家",
       "price": 188.5,
@@ -163,6 +190,15 @@
       "value": 257.09,
       "ratio": 36.39,
       "avg_roe": 24.28
+    },
+    {
+      "stock_id": "8081",
+      "name": "致新",
+      "price": 204.0,
+      "buy_target": 230.22,
+      "value": 276.27,
+      "ratio": 35.43,
+      "avg_roe": 23.96
     },
     {
       "stock_id": "3324",

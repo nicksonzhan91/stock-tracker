@@ -62,7 +62,7 @@
       "options_sign": "negative"
     }
   },
-  "institutional_updated": "2026-12-12 11:04:35",
+  "institutional_updated": "2026-12-13 09:52:23",
   "taiex": {
     "close": 36814.39,
     "volume_yi": 6197,
@@ -198,7 +198,7 @@
       }
     ]
   },
-  "indicators_updated": "2026-12-12 11:04:47",
+  "indicators_updated": "2026-12-13 09:52:40",
   "options_strikes": {
     "resistance": 40000,
     "support": 30000,

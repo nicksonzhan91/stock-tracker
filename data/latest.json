@@ -56,16 +56,16 @@
       "options_sign": "positive"
     },
     "trust": {
-      "stock_net_yi": -214.0,
+      "stock_net_yi": -198.7,
       "futures_net_lot": -4810,
       "futures_oi_lot": 92265,
       "options_sign": "negative"
     }
   },
-  "institutional_updated": "2026-12-15 15:25:11",
+  "institutional_updated": "2026-12-16 12:40:49",
   "taiex": {
     "close": 36102.06,
-    "volume_yi": 6226,
+    "volume_yi": 6280,
     "txf_vol_wan": 15.92,
     "ema11": 38403,
     "ema24": 39768,
@@ -198,7 +198,7 @@
       }
     ]
   },
-  "indicators_updated": "2026-12-15 15:25:24",
+  "indicators_updated": "2026-12-16 12:41:07",
   "options_strikes": {
     "resistance": 40000,
     "support": 30000,

@@ -1,14 +1,14 @@
 {
-  "date": "2026-12-15",
+  "date": "2026-12-16",
   "total": 45,
   "stocks": [
     {
       "stock_id": "5904",
       "name": "寶雅",
-      "price": 63.2,
+      "price": 60.9,
       "buy_target": 577.84,
       "value": 693.41,
-      "ratio": 997.17,
+      "ratio": 1038.6,
       "avg_roe": 39.71
     },
     {
@@ -66,15 +66,6 @@
       "avg_roe": 18.85
     },
     {
-      "stock_id": "5287",
-      "name": "數字",
-      "price": 116.5,
-      "buy_target": 200.22,
-      "value": 240.26,
-      "ratio": 106.23,
-      "avg_roe": 34.02
-    },
-    {
       "stock_id": "6670",
       "name": "復盛應用",
       "price": 279.0,
@@ -82,6 +73,15 @@
       "value": 574.49,
       "ratio": 105.91,
       "avg_roe": 29.6
+    },
+    {
+      "stock_id": "5287",
+      "name": "數字",
+      "price": 117.5,
+      "buy_target": 200.22,
+      "value": 240.26,
+      "ratio": 104.48,
+      "avg_roe": 34.02
     },
     {
       "stock_id": "3034",
@@ -138,6 +138,15 @@
       "avg_roe": 32.38
     },
     {
+      "stock_id": "6146",
+      "name": "耕興",
+      "price": 194.5,
+      "buy_target": 279.47,
+      "value": 335.36,
+      "ratio": 72.42,
+      "avg_roe": 25.32
+    },
+    {
       "stock_id": "1476",
       "name": "儒鴻",
       "price": 377.0,
@@ -147,21 +156,12 @@
       "avg_roe": 23.68
     },
     {
-      "stock_id": "6146",
-      "name": "耕興",
-      "price": 198.0,
-      "buy_target": 279.47,
-      "value": 335.36,
-      "ratio": 69.37,
-      "avg_roe": 25.32
-    },
-    {
       "stock_id": "6121",
       "name": "新普",
-      "price": 280.0,
+      "price": 273.0,
       "buy_target": 383.61,
       "value": 460.33,
-      "ratio": 64.4,
+      "ratio": 68.62,
       "avg_roe": 18.6
     },
     {
@@ -185,10 +185,10 @@
     {
       "stock_id": "5903",
       "name": "全家",
-      "price": 188.0,
+      "price": 188.5,
       "buy_target": 214.24,
       "value": 257.09,
-      "ratio": 36.75,
+      "ratio": 36.39,
       "avg_roe": 24.28
     },
     {
@@ -199,6 +199,15 @@
       "value": 276.27,
       "ratio": 35.76,
       "avg_roe": 23.96
+    },
+    {
+      "stock_id": "3324",
+      "name": "雙鴻",
+      "price": 765.0,
+      "buy_target": 860.57,
+      "value": 1032.68,
+      "ratio": 34.99,
+      "avg_roe": 23.53
     },
     {
       "stock_id": "1773",
@@ -219,15 +228,6 @@
       "avg_roe": 22.86
     },
     {
-      "stock_id": "3324",
-      "name": "雙鴻",
-      "price": 808.0,
-      "buy_target": 860.57,
-      "value": 1032.68,
-      "ratio": 27.81,
-      "avg_roe": 23.53
-    },
-    {
       "stock_id": "9917",
       "name": "中保科",
       "price": 105.5,
@@ -244,15 +244,6 @@
       "value": 94.8,
       "ratio": 22.64,
       "avg_roe": 19.23
-    },
-    {
-      "stock_id": "6561",
-      "name": "是方",
-      "price": 340.0,
-      "buy_target": 342.12,
-      "value": 410.55,
-      "ratio": 20.75,
-      "avg_roe": 27.3
     }
   ]
 }

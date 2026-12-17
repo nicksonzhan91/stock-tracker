@@ -201,10 +201,10 @@
   "indicators_updated": "2026-12-18 00:20:31",
   "options_strikes": {
     "resistance": 40000,
-    "support": 30000,
-    "month": "2026-11",
-    "data_date": "2026-11-19",
-    "updated": "2026-12-10 14:35:36",
+    "support": 30600,
+    "month": "2026-12",
+    "data_date": "2026-12-17",
+    "updated": "2026-12-18 01:28:09",
     "note": "近月月選擇權（一般＋盤後）成交量最大履約價"
   }
 }

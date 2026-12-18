@@ -1,36 +1,36 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "us_indices": {
     "^DJI": {
       "name": "道瓊工業",
-      "close": 47916.42,
-      "change": 202.91,
-      "change_pct": 0.43,
-      "as_of": "2026-12-16"
+      "close": 48973.79,
+      "change": 1057.37,
+      "change_pct": 2.21,
+      "as_of": "2026-12-17"
     },
     "^GSPC": {
       "name": "S&P 500",
-      "close": 6974.08,
-      "change": 80.62,
-      "change_pct": 1.17,
-      "as_of": "2026-12-16"
+      "close": 7196.6,
+      "change": 222.52,
+      "change_pct": 3.19,
+      "as_of": "2026-12-17"
     },
     "^IXIC": {
       "name": "那斯達克",
-      "close": 23448.5,
-      "change": 342.07,
-      "change_pct": 1.48,
-      "as_of": "2026-12-16"
+      "close": 24420.18,
+      "change": 971.68,
+      "change_pct": 4.14,
+      "as_of": "2026-12-17"
     },
     "^SOX": {
       "name": "費城半導體",
-      "close": 9369.93,
-      "change": 529.74,
-      "change_pct": 5.99,
-      "as_of": "2026-12-16"
+      "close": 10180.03,
+      "change": 810.1,
+      "change_pct": 8.65,
+      "as_of": "2026-12-17"
     }
   },
-  "us_updated": "2026-12-17 10:03:09",
+  "us_updated": "2026-12-18 09:14:17",
   "asia_indices": {
     "^N225": {
       "name": "日經 225",

@@ -1,24 +1,33 @@
 {
-  "date": "2026-12-22",
+  "date": "2026-12-23",
   "total": 45,
   "stocks": [
     {
       "stock_id": "5904",
       "name": "寶雅",
-      "price": 59.5,
+      "price": 58.6,
       "buy_target": 577.84,
       "value": 693.41,
-      "ratio": 1065.39,
+      "ratio": 1083.29,
       "avg_roe": 39.71
     },
     {
       "stock_id": "6781",
       "name": "AES-KY",
-      "price": 685.0,
+      "price": 674.0,
       "buy_target": 3769.73,
       "value": 4523.68,
-      "ratio": 560.39,
+      "ratio": 571.17,
       "avg_roe": 22.92
+    },
+    {
+      "stock_id": "9910",
+      "name": "豐泰",
+      "price": 54.0,
+      "buy_target": 187.73,
+      "value": 225.27,
+      "ratio": 317.17,
+      "avg_roe": 26.3
     },
     {
       "stock_id": "8454",
@@ -30,75 +39,66 @@
       "avg_roe": 35.7
     },
     {
-      "stock_id": "9910",
-      "name": "豐泰",
-      "price": 56.1,
-      "buy_target": 187.73,
-      "value": 225.27,
-      "ratio": 301.55,
-      "avg_roe": 26.3
-    },
-    {
       "stock_id": "6669",
       "name": "緯穎",
-      "price": 1675.0,
+      "price": 1625.0,
       "buy_target": 5108.02,
       "value": 6129.62,
-      "ratio": 265.95,
+      "ratio": 277.21,
       "avg_roe": 37.77
     },
     {
       "stock_id": "6409",
       "name": "旭隼",
-      "price": 774.0,
+      "price": 786.0,
       "buy_target": 1907.97,
       "value": 2289.56,
-      "ratio": 195.81,
+      "ratio": 191.29,
       "avg_roe": 46.26
     },
     {
       "stock_id": "1707",
       "name": "葡萄王",
-      "price": 77.2,
+      "price": 78.1,
       "buy_target": 185.66,
       "value": 222.79,
-      "ratio": 188.59,
+      "ratio": 185.26,
       "avg_roe": 18.85
     },
     {
       "stock_id": "5287",
       "name": "數字",
-      "price": 116.5,
+      "price": 115.5,
       "buy_target": 200.22,
       "value": 240.26,
-      "ratio": 106.23,
+      "ratio": 108.02,
       "avg_roe": 34.02
     },
     {
       "stock_id": "6670",
       "name": "復盛應用",
-      "price": 292.0,
+      "price": 294.5,
       "buy_target": 478.74,
       "value": 574.49,
-      "ratio": 96.74,
+      "ratio": 95.07,
       "avg_roe": 29.6
     },
     {
       "stock_id": "3034",
       "name": "聯詠",
-      "price": 448.0,
+      "price": 445.0,
       "buy_target": 674.86,
       "value": 809.83,
-      "ratio": 80.77,
+      "ratio": 81.98,
       "avg_roe": 40.17
     },
     {
       "stock_id": "2707",
       "name": "晶華",
-      "price": 164.0,
+      "price": 163.5,
       "buy_target": 236.34,
       "value": 283.61,
-      "ratio": 72.93,
+      "ratio": 73.46,
       "avg_roe": 32.38
     },
     {
@@ -111,57 +111,57 @@
       "avg_roe": 28.0
     },
     {
+      "stock_id": "8210",
+      "name": "勤誠",
+      "price": 439.0,
+      "buy_target": 601.12,
+      "value": 721.34,
+      "ratio": 64.31,
+      "avg_roe": 26.07
+    },
+    {
       "stock_id": "1590",
       "name": "亞德客-KY",
-      "price": 1020.0,
+      "price": 1035.0,
       "buy_target": 1411.99,
       "value": 1694.39,
-      "ratio": 66.12,
+      "ratio": 63.71,
       "avg_roe": 17.85
     },
     {
       "stock_id": "1476",
       "name": "儒鴻",
-      "price": 390.5,
+      "price": 396.5,
       "buy_target": 538.44,
       "value": 646.13,
-      "ratio": 65.46,
+      "ratio": 62.96,
       "avg_roe": 23.68
-    },
-    {
-      "stock_id": "8210",
-      "name": "勤誠",
-      "price": 446.0,
-      "buy_target": 601.12,
-      "value": 721.34,
-      "ratio": 61.74,
-      "avg_roe": 26.07
     },
     {
       "stock_id": "8464",
       "name": "億豐",
-      "price": 360.5,
+      "price": 353.0,
       "buy_target": 477.59,
       "value": 573.11,
-      "ratio": 58.98,
+      "ratio": 62.35,
       "avg_roe": 27.81
     },
     {
       "stock_id": "6146",
       "name": "耕興",
-      "price": 213.5,
+      "price": 215.5,
       "buy_target": 279.47,
       "value": 335.36,
-      "ratio": 57.08,
+      "ratio": 55.62,
       "avg_roe": 25.32
     },
     {
       "stock_id": "2912",
       "name": "統一超",
-      "price": 202.0,
+      "price": 201.0,
       "buy_target": 252.51,
       "value": 303.01,
-      "ratio": 50.0,
+      "ratio": 50.75,
       "avg_roe": 25.57
     },
     {
@@ -176,38 +176,38 @@
     {
       "stock_id": "6803",
       "name": "崑鼎",
-      "price": 247.5,
+      "price": 248.5,
       "buy_target": 298.72,
       "value": 358.46,
-      "ratio": 44.83,
+      "ratio": 44.25,
       "avg_roe": 20.06
     },
     {
       "stock_id": "5903",
       "name": "全家",
-      "price": 189.0,
+      "price": 188.0,
       "buy_target": 214.24,
       "value": 257.09,
-      "ratio": 36.03,
+      "ratio": 36.75,
       "avg_roe": 24.28
     },
     {
-      "stock_id": "3023",
-      "name": "信邦",
-      "price": 282.0,
-      "buy_target": 299.53,
-      "value": 359.43,
-      "ratio": 27.46,
-      "avg_roe": 22.86
+      "stock_id": "1773",
+      "name": "勝一",
+      "price": 137.5,
+      "buy_target": 140.88,
+      "value": 169.06,
+      "ratio": 22.95,
+      "avg_roe": 21.62
     },
     {
-      "stock_id": "8081",
-      "name": "致新",
-      "price": 225.0,
-      "buy_target": 230.22,
-      "value": 276.27,
-      "ratio": 22.79,
-      "avg_roe": 23.96
+      "stock_id": "3324",
+      "name": "雙鴻",
+      "price": 842.0,
+      "buy_target": 860.57,
+      "value": 1032.68,
+      "ratio": 22.65,
+      "avg_roe": 23.53
     },
     {
       "stock_id": "9917",
@@ -219,13 +219,13 @@
       "avg_roe": 21.48
     },
     {
-      "stock_id": "1773",
-      "name": "勝一",
-      "price": 138.5,
-      "buy_target": 140.88,
-      "value": 169.06,
-      "ratio": 22.06,
-      "avg_roe": 21.62
+      "stock_id": "8081",
+      "name": "致新",
+      "price": 227.0,
+      "buy_target": 230.22,
+      "value": 276.27,
+      "ratio": 21.7,
+      "avg_roe": 23.96
     }
   ]
 }

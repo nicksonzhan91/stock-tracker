@@ -50,38 +50,32 @@
   "asia_updated": "2026-12-10 14:32:19",
   "institutional": {
     "foreign": {
-      "stock_net_yi": 104.4,
-      "futures_net_lot": 6938,
-      "futures_oi_lot": -98603,
+      "stock_net_yi": 253.0,
+      "futures_net_lot": -1467,
+      "futures_oi_lot": -99484,
       "options_sign": "positive"
     },
     "trust": {
-      "stock_net_yi": -95.1,
-      "futures_net_lot": -3889,
-      "futures_oi_lot": 96365,
+      "stock_net_yi": -49.9,
+      "futures_net_lot": 2252,
+      "futures_oi_lot": 98617,
       "options_sign": "negative"
     }
   },
-  "institutional_updated": "2026-12-24 01:04:57",
+  "institutional_updated": "2026-12-25 01:05:31",
   "taiex": {
-    "close": 37271.13,
-    "volume_yi": 7330,
-    "txf_vol_wan": 7.05,
-    "ema11": 38270,
-    "ema24": 39148,
-    "sma60": 42811
+    "close": 38040.02,
+    "volume_yi": 5883,
+    "txf_vol_wan": 4.67,
+    "ema11": 38232,
+    "ema24": 39060,
+    "sma60": 42645
   },
   "pc_ratio": {
-    "current": 45.46,
-    "ma3": 54.28,
-    "ma10": 52.12,
+    "current": 59.95,
+    "ma3": 55.59,
+    "ma10": 52.63,
     "chart": [
-      {
-        "date": "2026-11-26",
-        "current": 52.53,
-        "ma3": 46.11,
-        "ma10": 44.57
-      },
       {
         "date": "2026-11-27",
         "current": 46.67,
@@ -195,10 +189,16 @@
         "current": 45.46,
         "ma3": 54.28,
         "ma10": 52.12
+      },
+      {
+        "date": "2026-12-24",
+        "current": 59.95,
+        "ma3": 55.59,
+        "ma10": 52.63
       }
     ]
   },
-  "indicators_updated": "2026-12-24 01:05:10",
+  "indicators_updated": "2026-12-25 01:05:42",
   "options_strikes": {
     "resistance": 40000,
     "support": 30600,

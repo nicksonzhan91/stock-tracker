@@ -62,7 +62,7 @@
       "options_sign": null
     }
   },
-  "institutional_updated": "2027-01-02 01:58:38",
+  "institutional_updated": "2027-01-03 00:48:39",
   "taiex": {
     "close": 38835.27,
     "volume_yi": 5501,
@@ -198,7 +198,7 @@
       }
     ]
   },
-  "indicators_updated": "2027-01-02 01:58:51",
+  "indicators_updated": "2027-01-03 00:48:49",
   "options_strikes": {
     "resistance": 40000,
     "support": 30600,
